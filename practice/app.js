@@ -130,17 +130,31 @@ function receptive(stopClock) {
     ${lesson.diagram ? '<pre>'+lesson.diagram+'</pre>' : ''}
     ${audio ? '<details><summary>Текст записи</summary>' : ''}
     <article lang="en">${lesson.text}</article>${audio ? '</details>' : ''}</div>
-    <form><section>${lesson.questions.map(([prompt,,,options],i) =>
+    <form><section>${lesson.questions.map(([prompt,,,options,multiple],i) =>
       `${sections.has(i) ? '<h2>'+sections.get(i)+'</h2>' : ''}<label lang="en">${i+1}. ${prompt}
-      ${options ? '<select><option value="">Выберите ответ</option>'+options.map(o=>'<option>'+o+'</option>').join('')+'</select>' : '<input autocomplete="off">'}</label><output></output>`
+      ${options ? (multiple ? '<select multiple size="4">' : '<select><option value="">Выберите ответ</option>')+options.map(o=>'<option>'+o+'</option>').join('')+'</select>' : '<input autocomplete="off">'}</label><output></output>`
     ).join('')}<button>Проверить</button><output id="score" aria-live="polite"></output></section></form></div>`)
   if (audio) audioLesson()
   const form = document.querySelector('form')
   const fields = [...form.querySelectorAll('input,select')]
   const feedback = [...form.querySelectorAll('output')]
-  fields.forEach((field,i) => field.value = state.answers?.[i] || '')
+  function response(field) {
+    return field.multiple ? Array.from(field.selectedOptions,option=>option.value) : field.value
+  }
+  fields.forEach((field,i) => {
+    const saved = state.answers?.[i]
+    if (field.multiple) {
+      for (const option of field.options) option.selected = Array.isArray(saved) && saved.includes(option.value)
+      field.onmousedown = event => {
+        if (event.target.tagName !== 'OPTION') return
+        event.preventDefault()
+        event.target.selected = !event.target.selected
+        field.dispatchEvent(new Event('input',{bubbles:true}))
+      }
+    } else field.value = saved || ''
+  })
   form.oninput = () => {
-    state.answers = fields.map(field=>field.value)
+    state.answers = fields.map(response)
     delete state.result
     feedback.forEach(out=>out.textContent = '')
     save()
@@ -153,11 +167,14 @@ function receptive(stopClock) {
     const normalize = value => value.trim().toLowerCase().replace(/\s+/g,' ')
     fields.forEach((field,i) => {
       const [,answers,reason] = lesson.questions[i]
-      const correct = answers.some(a=>normalize(a) === normalize(field.value))
+      const selected = response(field)
+      const correct = field.multiple
+        ? selected.length === answers.length && answers.every(a=>selected.includes(a))
+        : answers.some(a=>normalize(a) === normalize(selected))
       if (correct) score++
-      feedback[i].textContent = (correct ? '✓ Верно. ' : 'Ответ — '+answers.join(' / ')+'. ') + reason
+      feedback[i].textContent = (correct ? '✓ Верно. ' : 'Ответ — '+answers.join(field.multiple ? ' + ' : ' / ')+'. ') + reason
     })
-    state.answers = fields.map(field=>field.value)
+    state.answers = fields.map(response)
     state.result = score + ' / ' + fields.length
     feedback.at(-1).textContent = 'Результат · ' + state.result
     save()

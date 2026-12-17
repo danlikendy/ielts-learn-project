@@ -53,7 +53,7 @@ Thanks. Please bring an apron. We provide the clay.`,
       ['Form · Surname (ONE WORD)',['Lane'],'Фамилию диктуют по буквам.'],
       ['Form · Confirmed day (ONE WORD)',['Thursday'],'На понедельник мест нет.'],
       ['Table · Student fee | £ (NUMBER)',['18'],'30 фунтов стоит обычный билет.'],
-      ['What must the student bring? ONE WORD',['apron'],'Глину выдадут на месте.']
+      ['Choose TWO items the student mentions having or is asked to bring.',['Student card','Apron'],'Студент подтверждает наличие билета, администратор просит принести фартук.',['Student card','Clay','Apron','Timetable'],true]
     ]
   },
   {
@@ -94,7 +94,7 @@ Agreed. Next time we should recruit across the university.`,
 
 reading[0].questions.push(
   ['The first study included suburban streets.',['False'],'Все шесть маршрутов проходили через центр.',facts],
-  ['The volunteers were local residents.',['Not Given'],'Жители высказали замечания, но состав группы добровольцев не указан.',facts],
+  ['Choose TWO destinations prioritised by the council.',['Schools','Clinics'],'В C перечислены школы и клиники.',['Schools','Shops','Clinics','Libraries'],true],
   ['Writer’s view · The new policy was a mistake.',['No'],'Автор называет решение sensible.',views],
   ['Writer’s view · Schools should pay for trees.',['Not Given'],'Мнение о финансировании отсутствует.',views],
   ['At what height did volunteers take readings? TWO WORDS',['shoulder height'],'Температуру замеряли на уровне плеча.']
