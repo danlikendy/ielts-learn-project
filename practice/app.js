@@ -1,3 +1,4 @@
+import { reading, listening } from './receptive.js'
 const main = document.querySelector('main')
 const home = document.querySelector('#home')
 home.href = location.pathname + location.search
@@ -8,7 +9,121 @@ const descriptions = [
   'Описание данных и эссе · 60 минут',
   'Интервью, монолог и обсуждение · 11–14 минут'
 ]
-main.innerHTML = '<h1>IELTS Academic</h1><div class="grid">' + skills.map((skill,i) =>
-  `<section><h2>${skill}</h2><p>${descriptions[i]}</p>
-  <a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test">Примеры IELTS ↗</a></section>`
-).join('') + '</div>'
+
+const courses = { Reading: reading, Listening: listening }
+const profile = new URLSearchParams(location.search).get('profile') || 'default'
+const prefix = 'ielts.v1.' + encodeURIComponent(profile) + '.'
+const [skill,index] = location.hash.slice(1).split('/')
+const lesson = Object.hasOwn(courses, skill) && /^\d+$/.test(index) && courses[skill][index]
+const key = (name,i) => prefix + name + '.' + i
+const load = (name,i) => JSON.parse(localStorage.getItem(key(name,i)) || '{}')
+const state = lesson ? load(skill,index) : {}
+function save() {
+  try {
+    localStorage.setItem(key(skill,index),JSON.stringify(state))
+  } catch {
+    document.querySelector('footer').textContent = 'Браузер не сохранил прогресс. Скопируйте ответ перед выходом.'
+  }
+}
+window.addEventListener('hashchange', () => location.reload())
+function dashboard() {
+  main.innerHTML = '<h1>IELTS Academic</h1><p>Формат экзамена и короткие тренировки</p><div class="grid">' +
+    skills.map((name,i) => {
+      const links = (courses[name] || []).map((item,j) => {
+        const progress = load(name,j)
+        return `<p><a href="#${name}/${j}">${item.title}</a> · ${progress.result || (progress.answers ? 'В работе' : item.minutes + ' мин')}</p>`
+      })
+      return `<section><h2>${name}</h2><p>${descriptions[i]}</p>${links.join('')}</section>`
+    }).join('') + '</div>'
+}
+function clock(seconds) {
+  const timer = document.querySelector('time')
+  const start = document.querySelector('#start')
+  let interval
+  function display(left) {
+    timer.textContent = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0')
+  }
+  display(seconds)
+  start.onclick = () => {
+    const end = Date.now() + seconds*1000
+    start.disabled = true
+    interval = setInterval(() => {
+      const left = Math.max(0,Math.ceil((end-Date.now())/1000))
+      display(left)
+      if (!left) {
+        clearInterval(interval)
+        timer.textContent = 'Время вышло'
+        start.disabled = false
+      }
+    },250)
+  }
+  return () => clearInterval(interval)
+}
+function audioLesson() {
+  const play = document.querySelector('#play')
+  const message = document.querySelector('#audioStatus')
+  if (!window.speechSynthesis) {
+    play.disabled = true
+    message.textContent = 'Озвучка недоступна. Откройте текст записи.'
+    return
+  }
+  play.onclick = () => {
+    speechSynthesis.cancel()
+    const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'))
+    lesson.text.split('\n').forEach((line,i) => {
+      const speech = new SpeechSynthesisUtterance(line)
+      speech.lang = 'en-GB'
+      if (voices.length) speech.voice = voices[i % Math.min(2,voices.length)]
+      speech.onerror = e => {
+        if (!['canceled','interrupted'].includes(e.error)) message.textContent = 'Проверьте наличие английского голоса в системе.'
+      }
+      speechSynthesis.speak(speech)
+    })
+  }
+  document.querySelector('#stop').onclick = () => speechSynthesis.cancel()
+  window.addEventListener('pagehide', () => speechSynthesis.cancel())
+}
+function receptive(stopClock) {
+  const audio = skill === 'Listening'
+  main.insertAdjacentHTML('beforeend', `<div class="grid"><div class="passage">
+    ${audio ? '<section><p>Синтез речи · В режиме экзамена прослушайте один раз</p><button id="play">▶ Слушать</button> <button id="stop">Стоп</button><output id="audioStatus"></output></section>' : ''}
+    ${lesson.diagram ? '<pre>'+lesson.diagram+'</pre>' : ''}
+    ${audio ? '<details><summary>Текст записи</summary>' : ''}
+    <article lang="en">${lesson.text}</article>${audio ? '</details>' : ''}</div>
+    <form><section>${lesson.questions.map(([prompt,,,options],i) =>
+      `<label lang="en">${i+1}. ${prompt}
+      ${options ? '<select><option value="">Выберите ответ</option>'+options.map(o=>'<option>'+o+'</option>').join('')+'</select>' : '<input autocomplete="off">'}</label><output></output>`
+    ).join('')}<button>Проверить</button><output id="score" aria-live="polite"></output></section></form></div>`)
+  if (audio) audioLesson()
+  const form = document.querySelector('form')
+  const fields = [...form.querySelectorAll('input,select')]
+  const feedback = [...form.querySelectorAll('output')]
+  fields.forEach((field,i) => field.value = state.answers?.[i] || '')
+  form.oninput = () => {
+    state.answers = fields.map(field=>field.value)
+    delete state.result
+    feedback.forEach(out=>out.textContent = '')
+    save()
+  }
+  form.onsubmit = event => {
+    event.preventDefault()
+    stopClock()
+    let score = 0
+    const normalize = value => value.trim().toLowerCase().replace(/\s+/g,' ')
+    fields.forEach((field,i) => {
+      const [,answers,reason] = lesson.questions[i]
+      const correct = answers.some(a=>normalize(a) === normalize(field.value))
+      if (correct) score++
+      feedback[i].textContent = (correct ? '✓ Верно. ' : 'Ответ — '+answers.join(' / ')+'. ') + reason
+    })
+    state.result = score + ' / ' + fields.length
+    feedback.at(-1).textContent = 'Результат · ' + state.result
+    save()
+  }
+}
+if (!lesson) dashboard()
+else {
+  main.innerHTML = `<h1>${lesson.title}</h1><nav><a href="${home.href}">‹ Все задания</a><time></time><button id="start">Запустить таймер</button></nav>`
+  const stopClock = clock(lesson.minutes*60)
+  receptive(stopClock)
+}
