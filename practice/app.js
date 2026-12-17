@@ -15,12 +15,29 @@ const descriptions = [
 ]
 
 const courses = { Reading: reading, Listening: listening, Writing: writing, Speaking: speaking }
+for (const name of ['Reading','Listening']) {
+  const parts = courses[name].slice()
+  courses[name] = [...parts,{
+    title: name + ' · 40 вопросов',
+    minutes: name === 'Reading' ? 60 : 30,
+    text: parts.map((part,i)=>'Part '+(i+1)+'.\n'+part.text).join('\n\n'),
+    diagram: parts.find(part=>part.diagram)?.diagram,
+    questions: parts.flatMap(part=>part.questions),
+    parts
+  }]
+}
 const profile = new URLSearchParams(location.search).get('profile') || 'default'
 const prefix = 'ielts.v1.' + encodeURIComponent(profile) + '.'
 const [skill,index] = exercise.split('/')
 const lesson = Object.hasOwn(courses, skill) && /^\d+$/.test(index) && courses[skill][index]
 const key = (name,i) => prefix + name + '.' + i
-const load = (name,i) => JSON.parse(localStorage.getItem(key(name,i)) || '{}')
+function load(name,i) {
+  try {
+    return JSON.parse(localStorage.getItem(key(name,i)) || '{}') || {}
+  } catch {
+    return {}
+  }
+}
 const state = lesson ? load(skill,index) : {}
 function save() {
   try {
@@ -49,7 +66,9 @@ function clock(seconds) {
   }
   display(seconds)
   start.onclick = () => {
-    const end = Date.now() + seconds*1000
+    const end = state.deadline || Date.now() + seconds*1000
+    state.deadline = end
+    save()
     start.disabled = true
     interval = setInterval(() => {
       const left = Math.max(0,Math.ceil((end-Date.now())/1000))
@@ -57,11 +76,18 @@ function clock(seconds) {
       if (!left) {
         clearInterval(interval)
         timer.textContent = 'Время вышло'
+        delete state.deadline
+        save()
         start.disabled = false
       }
     },250)
   }
-  return () => clearInterval(interval)
+  if (state.deadline) start.click()
+  return () => {
+    clearInterval(interval)
+    delete state.deadline
+    start.disabled = false
+  }
 }
 function audioLesson() {
   const play = document.querySelector('#play')
@@ -74,12 +100,16 @@ function audioLesson() {
   play.onclick = () => {
     speechSynthesis.cancel()
     const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'))
-    lesson.text.split('\n').forEach((line,i) => {
+    if (lesson.parts) play.disabled = true
+    lesson.text.split('\n').filter(Boolean).forEach((line,i) => {
       const speech = new SpeechSynthesisUtterance(line)
       speech.lang = 'en-GB'
       if (voices.length) speech.voice = voices[i % Math.min(2,voices.length)]
       speech.onerror = e => {
-        if (!['canceled','interrupted'].includes(e.error)) message.textContent = 'Проверьте наличие английского голоса в системе.'
+        if (!['canceled','interrupted'].includes(e.error)) {
+          play.disabled = false
+          message.textContent = 'Проверьте наличие английского голоса в системе.'
+        }
       }
       speechSynthesis.speak(speech)
     })
@@ -89,13 +119,19 @@ function audioLesson() {
 }
 function receptive(stopClock) {
   const audio = skill === 'Listening'
+  const sections = new Map()
+  let offset = 0
+  for (const part of lesson.parts || []) {
+    sections.set(offset,part.title)
+    offset += part.questions.length
+  }
   main.insertAdjacentHTML('beforeend', `<div class="grid"><div class="passage">
-    ${audio ? '<section><p>Синтез речи · В режиме экзамена прослушайте один раз</p><button id="play">▶ Слушать</button> <button id="stop">Стоп</button><output id="audioStatus"></output></section>' : ''}
+    ${audio ? '<section><p>Синтез речи · Прослушайте один раз. После остановки полной тренировки повтор доступен после проверки.</p><button id="play">▶ Слушать</button> <button id="stop">Стоп</button><output id="audioStatus"></output></section>' : ''}
     ${lesson.diagram ? '<pre>'+lesson.diagram+'</pre>' : ''}
     ${audio ? '<details><summary>Текст записи</summary>' : ''}
     <article lang="en">${lesson.text}</article>${audio ? '</details>' : ''}</div>
     <form><section>${lesson.questions.map(([prompt,,,options],i) =>
-      `<label lang="en">${i+1}. ${prompt}
+      `${sections.has(i) ? '<h2>'+sections.get(i)+'</h2>' : ''}<label lang="en">${i+1}. ${prompt}
       ${options ? '<select><option value="">Выберите ответ</option>'+options.map(o=>'<option>'+o+'</option>').join('')+'</select>' : '<input autocomplete="off">'}</label><output></output>`
     ).join('')}<button>Проверить</button><output id="score" aria-live="polite"></output></section></form></div>`)
   if (audio) audioLesson()
@@ -112,6 +148,7 @@ function receptive(stopClock) {
   form.onsubmit = event => {
     event.preventDefault()
     stopClock()
+    if (audio) document.querySelector('#play').disabled = false
     let score = 0
     const normalize = value => value.trim().toLowerCase().replace(/\s+/g,' ')
     fields.forEach((field,i) => {
@@ -120,6 +157,7 @@ function receptive(stopClock) {
       if (correct) score++
       feedback[i].textContent = (correct ? '✓ Верно. ' : 'Ответ — '+answers.join(' / ')+'. ') + reason
     })
+    state.answers = fields.map(field=>field.value)
     state.result = score + ' / ' + fields.length
     feedback.at(-1).textContent = 'Результат · ' + state.result
     save()

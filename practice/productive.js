@@ -136,3 +136,28 @@ export function productive(main,lesson,state,save) {
     save()
   }
 }
+
+const electricity = [ ['Coal',35], ['Gas',25], ['Wind',22], ['Solar',18] ]
+const shares = electricity.map(([label,value]) =>
+  `<div>${label} · ${value}%<div class="bar" style="width:${value*2}%"></div></div>`
+).join('')
+writing.push(
+  report('Electricity generation',
+    'The bar chart shows the share of electricity produced by four sources in a region in 2025.',
+    '<figure>'+shares+'</figure>',
+    'Сопоставьте совокупные доли ископаемых и возобновляемых источников. Укажите самый большой и самый маленький вклад.'),
+  report('Household spending',
+    'The pie charts show how households distributed their budget in two years.',
+    `<figure><div class="pie" style="--rent:40%;--food:70%"></div>
+     <figcaption>2005 · Rent 40%, food 30%, other 30%</figcaption></figure>
+     <figure><div class="pie" style="--rent:55%;--food:75%"></div>
+     <figcaption>2025 · Rent 55%, food 20%, other 25%</figcaption></figure>`,
+    'В 2025 году доля аренды превысила половину бюджета. Не делайте выводов об абсолютных суммах.'),
+  report('Rail travel',
+    'The line graph shows annual rail journeys in millions in a metropolitan area.',
+    `<figure><div class="plot">${[20,45,35,70,80].map((value,i,data)=>{
+      const rise = (data[i+1] || value)-value
+      return `<span style="left:${i*25}%;bottom:${value}%;--rise:${rise*2}px">${value}</span>`
+    }).join('')}</div><div class="row"><small>2020</small><small>2021</small><small>2022</small><small>2023</small><small>2024</small></div></figure>`,
+    'Число поездок выросло в четыре раза, хотя в 2022 году наблюдался временный спад. Найдите период самого быстрого роста.')
+)

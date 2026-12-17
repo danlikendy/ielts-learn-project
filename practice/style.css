@@ -34,3 +34,14 @@ td,th { border:1px solid #626d84; padding:6px; text-align:center }
  footer { color:#575e6d }
  input,textarea,select { background:#fafafa }
 }
+figure { margin:24px 0; font-size:14px }
+.bar { background:var(--gold); height:18px; margin-bottom:12px }
+.pie { width:140px; aspect-ratio:1; border-radius:50%; margin:10px auto;
+  background:conic-gradient(#db9943 var(--rent),#5c91cb var(--rent) var(--food),#57ae97 var(--food)) }
+.plot { position:relative; height:200px; margin:0 16px; border-bottom:1px solid; background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 40px) }
+.plot span { position:absolute; width:25%; text-indent:-8px; line-height:36px }
+.plot span::before { content:""; position:absolute; left:-4px; bottom:-4px; width:8px; height:8px; border-radius:50%; background:var(--gold) }
+.plot span:not(:last-child)::after { content:""; position:absolute; bottom:0; left:0; width:100%; height:2px; background:var(--gold); transform-origin:left bottom; transform:skewY(atan2(calc(-1 * var(--rise)),100cqw)) }
+.plot span { container-type:inline-size }
+.plot span:last-child { width:16px }
+@media(max-width:500px) { article { font-size:17px; padding:12px } h1 { overflow-wrap:anywhere } }
