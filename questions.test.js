@@ -21,3 +21,7 @@ test('Academic prompts', () => {
   assert.ok(writing.some(unit => unit.minimum === 250))
   assert.equal(speaking[1].preparation,60)
 })
+test('Reading and Listening question counts', () => {
+  assert.deepEqual(reading.map(unit=>unit.questions.length),[13,13,14])
+  assert.deepEqual(listening.map(unit=>unit.questions.length),[10,10,10,10])
+})

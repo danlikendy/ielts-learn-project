@@ -91,3 +91,97 @@ Agreed. Next time we should recruit across the university.`,
     ]
   }
 ]
+
+reading[0].questions.push(
+  ['The first study included suburban streets.',['False'],'Все шесть маршрутов проходили через центр.',facts],
+  ['The volunteers were local residents.',['Not Given'],'Жители высказали замечания, но состав группы добровольцев не указан.',facts],
+  ['Writer’s view · The new policy was a mistake.',['No'],'Автор называет решение sensible.',views],
+  ['Writer’s view · Schools should pay for trees.',['Not Given'],'Мнение о финансировании отсутствует.',views],
+  ['At what height did volunteers take readings? TWO WORDS',['shoulder height'],'Температуру замеряли на уровне плеча.']
+)
+reading[1].questions.push(
+  ['Who designed the dryer? TWO WORDS',['Clare Hill'],'В абзаце B названа инженер Clare Hill.'],
+  ['The oldest beans had the highest yield.',['False'],'Они давали меньше стручков.',facts],
+  ['How many towns outside the original location receive seeds? ONE WORD OR A NUMBER',['two','2'],'Two neighbouring towns — два соседних города.'],
+  ['Which paragraph describes a rejected idea?',['C'],'Ассоциация отказалась от перехода на один сорт.',['A','B','C']],
+  ['Who covers delivery costs? TWO WORDS',['restaurant association'],'Расходы оплачивает ассоциация ресторанов.']
+)
+reading.push({
+  title:'When a pause helps', minutes:16,
+  text:`A   A listener hearing a new language encounters a puzzle. Printed texts usually contain spaces, but natural speech provides few reliable silences at word boundaries. Listeners must learn which syllables tend to occur together. A familiar example comes from a laboratory experiment in which adults heard an invented language for several minutes and later recognised recurring groups of syllables.
+
+B   In a recent replication, a team led by Nina Ray asked whether small interruptions might help. The team recruited 120 adults who had never studied the artificial language. Each person was randomly assigned to one of three groups of equal size. Everyone wore headphones and heard the same sequence of syllables, spoken by a single recorded voice. The first group heard continuous speech. For the second, the researchers inserted pauses after each invented word. For the third, pauses occurred at random positions. The researchers adjusted the length of the final silence so that every session lasted eight minutes.
+
+C   Immediately afterwards, participants heard pairs of sound sequences. One member of each pair was a word from the recording. The other crossed a word boundary. Listeners selected the sequence that sounded more familiar. The continuous group answered 68 percent of the items correctly, compared with 84 percent in the regular-pause group and 55 percent in the random-pause group. No feedback was given during the test.
+
+D   A week later, only ninety participants returned for a second test. The advantage of regular pauses was now much smaller. Ray suggested that the pauses had drawn attention to boundaries without encouraging learners to remember the sound patterns themselves. Her colleague Luis Park offered another explanation. Those who failed to return had achieved unusually high first-test scores in the regular-pause group. In his view, the change in the composition of the sample could explain the apparent decline.
+
+E   It would be premature to advise teachers to pause after every word. An invented language lacks many of the clues available in conversation, including gestures and meaningful context. Moreover, the task measured recognition, whereas a student ordering lunch must produce a suitable expression. A more informative study would ask learners to use new phrases in a simulated market. It should also include several speakers, since real conversations rarely involve a single unchanging voice.`,
+  questions:[
+    ['Which paragraph outlines a future experiment?',['E'],'В E предложено моделирование рынка.',['A','B','C','D','E']],
+    ['Which paragraph reports a disagreement?',['D'],'Рэй и Парк по-разному объясняют изменение результата.',['A','B','C','D','E']],
+    ['Speech normally contains clear gaps between all words.',['False'],'В A говорится о редкости надёжных пауз.',facts],
+    ['Participants were randomly allocated.',['True'],'В B указано randomly assigned.',facts],
+    ['Every listener was a university student.',['Not Given'],'Указан только возрастной статус adults.',facts],
+    ['How many people were in each original group? A NUMBER',['40'],'120 участников разделили на три равные группы.'],
+    ['Equipment · Everyone listened through _____. ONE WORD',['headphones'],'В B упоминаются наушники.'],
+    ['Session duration · _____ minutes. ONE WORD OR A NUMBER',['eight','8'],'Длительность выровняли за счёт тишины в конце.'],
+    ['What did the immediate test measure?',['Familiarity'],'Участники выбирали более знакомую последовательность.',['Spelling','Familiarity','Pronunciation']],
+    ['Which condition had the lowest initial accuracy?',['Random pauses'],'55% — самый низкий показатель.',['No pauses','Regular pauses','Random pauses']],
+    ['Who attributes the decline to the changing sample?',['Luis Park'],'Парк обратил внимание на состав вернувшейся группы.',['Nina Ray','Luis Park']],
+    ['Writer’s view · Teachers should immediately adopt regular pauses.',['No'],'Premature означает преждевременно.',views],
+    ['Writer’s view · Future trials should include multiple voices.',['Yes'],'Автор предлагает привлечь нескольких говорящих.',views],
+    ['Where should learners practise in the proposed study? TWO WORDS',['simulated market'],'Автор предлагает имитацию рынка в E.']
+  ]
+})
+
+listening[0].text += `
+Where is the class held?
+In the studio on River Road, next to the bakery. We used to teach at the library. Please arrive at six fifteen for a six thirty start.
+Is there somewhere to leave my bicycle?
+Yes, behind the building. The gate code is four seven two nine.
+And how long does the course run?
+Six weeks. We will send the timetable by email.`
+listening[0].questions.push(
+  ['Address · _____ Road. ONE WORD',['River'],'Студия находится на River Road.'],
+  ['Neighbouring business · _____. ONE WORD',['bakery'],'Рядом пекарня.'],
+  ['Arrival time · _____ p.m. (time in digits)',['6:15','6.15','06:15','06.15'],'Приходить нужно за 15 минут до начала занятия.'],
+  ['Gate code · FOUR DIGITS',['4729'],'Four seven two nine.'],
+  ['Duration · _____ weeks. NUMBER',['6'],'Курс длится шесть недель.'],
+  ['The timetable will arrive by _____. ONE WORD',['email','e-mail'],'Расписание пришлют по электронной почте.']
+)
+listening[1].text += ` The west wing contains a collection of maps. Photography is allowed there, provided you turn off the flash. Children can collect a free activity booklet from the desk in the hall. At noon a sailor will demonstrate how to tie knots in the courtyard. If it rains, the demonstration will move to the theatre. Before leaving, please return your headsets to the blue box by the exit.`
+listening[1].questions.push(
+  ['West wing collection · _____. ONE WORD',['maps'],'В западном крыле выставлены карты.'],
+  ['Camera users must switch off the _____. ONE WORD',['flash'],'Запрещена вспышка.'],
+  ['Children can get a free activity _____. ONE WORD',['booklet'],'На стойке выдают буклет.'],
+  ['The sailor teaches visitors to tie _____. ONE WORD',['knots'],'Tie knots означает вязать узлы.'],
+  ['Rainy weather venue · _____. ONE WORD',['theatre','theater'],'При дожде показ переносят в театр.'],
+  ['Colour of the headset return box · ONE WORD',['blue'],'У выхода находится синий ящик.']
+)
+listening[2].text += `
+Tom, how many responses were usable?
+We collected eighty, but five were incomplete. That leaves seventy-five. Most people chose the bus because of the price, not the journey time.
+Should we include the interviews?
+Only in the appendix. The main report is limited to two thousand words. I suggest a pie chart for travel choices.
+A bar chart would make the smaller differences clearer.
+Good point, Maya. Let us use that. We can meet on Friday to rehearse in the library.
+Friday is fine, but the library is closed. I booked the seminar room.`
+listening[2].questions.push(
+  ['Who will be asked to check the calculations? ONE WORD',['tutor'],'Студенты решили обратиться к преподавателю.'],
+  ['Usable responses · NUMBER',['75'],'Из 80 анкет пять неполных.'],
+  ['Main reason for taking the bus · ONE WORD',['price'],'Решающим фактором была цена.'],
+  ['Interviews will appear in the _____. ONE WORD',['appendix'],'Интервью вынесут в приложение.'],
+  ['Maximum word count · NUMBER',['2000','2,000'],'Two thousand words.'],
+  ['Final choice of visual',['Bar chart'],'Второй вариант лучше передаёт небольшие различия.',['Pie chart','Bar chart','Map']],
+  ['Rehearsal venue · TWO WORDS',['seminar room'],'Библиотека закрыта, забронирована аудитория.']
+)
+listening[3].text += ` For this reason, we also examine fragments of leaves. These are heavier and tend to settle near their source. To date the layers, we select small pieces of charcoal for radiocarbon analysis. Our oldest sample was nine thousand years old. The lowest layers contained mostly pine pollen. Higher up, oak became dominant. A sudden rise in grass pollen coincided with the appearance of cereal grains. Together these changes suggest farming. However, there is a gap in the record. A flood washed away several layers, leaving us without evidence for nearly three centuries.`
+listening[3].questions.push(
+  ['What heavier plant material is examined? ONE WORD',['leaves'],'Фрагменты листьев оседают рядом с источником.'],
+  ['Dating material · ONE WORD',['charcoal'],'Для анализа берут древесный уголь.'],
+  ['Age of oldest sample · _____ years. NUMBER',['9000','9,000'],'Nine thousand years.'],
+  ['Dominant tree in lowest layers · ONE WORD',['pine'],'В нижних слоях преобладает сосна.'],
+  ['What activity do cereal grains and increased grass pollen suggest? ONE WORD',['farming'],'Совокупность признаков указывает на земледелие.'],
+  ['What destroyed several layers? ONE WORD',['flood'],'Слои смыло наводнением.']
+)
