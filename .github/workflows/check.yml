@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test questions.test.js
       - run: npm run setup
       - run: npm run check:atlas --prefix atlas
       - run: npm run check:ui --prefix atlas
@@ -20,3 +21,5 @@ jobs:
           ATLAS_BASE: /ielts-learn-project/
       - run: test -f dist/practice/index.html
       - run: grep -rl 'practice/?profile=' dist/assets
+      - run: atlas/node_modules/.bin/playwright install --with-deps chromium
+      - run: node smoke.mjs
