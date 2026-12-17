@@ -1,7 +1,11 @@
+import { writing, speaking, productive } from './productive.js'
 import { reading, listening } from './receptive.js'
 const main = document.querySelector('main')
 const home = document.querySelector('#home')
-home.href = location.pathname + location.search
+const url = new URL(location.href)
+const exercise = url.searchParams.get('exercise') || ''
+url.searchParams.delete('exercise')
+home.href = url.href
 const skills = ['Reading', 'Listening', 'Writing', 'Speaking']
 const descriptions = [
   'Три академических текста · 40 вопросов · 60 минут',
@@ -10,10 +14,10 @@ const descriptions = [
   'Интервью, монолог и обсуждение · 11–14 минут'
 ]
 
-const courses = { Reading: reading, Listening: listening }
+const courses = { Reading: reading, Listening: listening, Writing: writing, Speaking: speaking }
 const profile = new URLSearchParams(location.search).get('profile') || 'default'
 const prefix = 'ielts.v1.' + encodeURIComponent(profile) + '.'
-const [skill,index] = location.hash.slice(1).split('/')
+const [skill,index] = exercise.split('/')
 const lesson = Object.hasOwn(courses, skill) && /^\d+$/.test(index) && courses[skill][index]
 const key = (name,i) => prefix + name + '.' + i
 const load = (name,i) => JSON.parse(localStorage.getItem(key(name,i)) || '{}')
@@ -25,13 +29,13 @@ function save() {
     document.querySelector('footer').textContent = 'Браузер не сохранил прогресс. Скопируйте ответ перед выходом.'
   }
 }
-window.addEventListener('hashchange', () => location.reload())
+
 function dashboard() {
   main.innerHTML = '<h1>IELTS Academic</h1><p>Формат экзамена и короткие тренировки</p><div class="grid">' +
     skills.map((name,i) => {
       const links = (courses[name] || []).map((item,j) => {
         const progress = load(name,j)
-        return `<p><a href="#${name}/${j}">${item.title}</a> · ${progress.result || (progress.answers ? 'В работе' : item.minutes + ' мин')}</p>`
+        return `<p><a href="${location.pathname}?profile=${encodeURIComponent(profile)}&exercise=${name}/${j}">${item.title}</a> · ${progress.result || (progress.answers ? 'В работе' : item.minutes + ' мин')}</p>`
       })
       return `<section><h2>${name}</h2><p>${descriptions[i]}</p>${links.join('')}</section>`
     }).join('') + '</div>'
@@ -125,5 +129,6 @@ if (!lesson) dashboard()
 else {
   main.innerHTML = `<h1>${lesson.title}</h1><nav><a href="${home.href}">‹ Все задания</a><time></time><button id="start">Запустить таймер</button></nav>`
   const stopClock = clock(lesson.minutes*60)
-  receptive(stopClock)
+  if (lesson.questions) receptive(stopClock)
+  else productive(main,lesson,state,save)
 }
