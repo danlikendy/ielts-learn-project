@@ -1,0 +1,36 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#f7f3eb; --gold:#efc888; --line:#343c51; --panel:#171f32 }
+body { margin:auto; max-width:1120px; padding:0 5vw; background:radial-gradient(ellipse at 85% 0,#202c48,transparent 55%),#0d1120; min-height:100vh; color:var(--ink); font:17px/1.6 system-ui }
+header,nav,.row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between }
+header,footer { padding:22px 0; font-size:14px }
+header { border-bottom:1px solid var(--line) }
+footer { margin-top:50px; border-top:1px solid var(--line); color:#b0bad0 }
+a,small,time { color:var(--gold); text-underline-offset:4px }
+header a,nav a { text-decoration:none }
+h1,h2 { font-family:Georgia,serif; line-height:1.12; font-weight:500 }
+h1 { font-size:clamp(38px,6vw,68px); margin:36px 0 24px }
+h2 { font-size:30px; margin:12px 0 }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr)); gap:18px }
+section,article,details { padding:clamp(16px,3vw,30px); border:1px solid var(--line); border-radius:20px; background:var(--panel); margin:14px 0; min-width:0 }
+.grid section { margin:0 }
+nav a,button { cursor:pointer; padding:10px 17px; border-radius:24px; background:var(--gold); color:#131929; font:600 15px system-ui; border:0 }
+button:disabled { opacity:.5 }
+button:hover,nav a:hover { filter:brightness(1.1) }
+input,textarea,select { background:#0f1626; border:1px solid #556382; border-radius:10px; padding:12px; width:100%; color:inherit; font:inherit; margin:8px 0 }
+input[type=checkbox] { width:auto; margin-right:10px }
+label,output,audio { display:block; margin:15px 0; max-width:100% }
+output { color:var(--gold) }
+textarea { resize:vertical }
+article,pre { white-space:pre-wrap; font:19px/1.65 Georgia,serif; overflow-wrap:anywhere }
+summary { cursor:pointer }
+time { font-variant-numeric:tabular-nums; font-size:22px }
+table { border-collapse:collapse; width:100% }
+td,th { border:1px solid #626d84; padding:6px; text-align:center }
+@media(min-width:850px) { .passage { position:sticky; top:12px; max-height:90vh; overflow:auto; align-self:start } }
+@media(prefers-color-scheme:light) {
+ :root { color-scheme:light; --ink:#202b41; --gold:#95562c; --panel:white; --line:#dcd6cc }
+ body { background:#f8f6f1 }
+ nav a,button,footer { color:white }
+ footer { color:#575e6d }
+ input,textarea,select { background:#fafafa }
+}
