@@ -1,0 +1,22 @@
+name: Academic build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run setup
+      - run: npm run check:atlas --prefix atlas
+      - run: npm run check:ui --prefix atlas
+      - run: npm run build
+        env:
+          ATLAS_BASE: /ielts-learn-project/
+      - run: test -f dist/practice/index.html
+      - run: grep -rl 'practice/?profile=' dist/assets
