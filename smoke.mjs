@@ -3,9 +3,8 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { mkdtemp } from 'node:fs/promises'
+import { mkdtemp, symlink } from 'node:fs/promises'
 
 const { chromium } = createRequire(resolve('atlas/package.json'))('playwright')
 const root = await mkdtemp(resolve(tmpdir(),'academic-'))
@@ -15,6 +14,7 @@ const site = 'http://127.0.0.1:5188' + base
 const server = spawn('python3',['-u','-m','http.server','5188','--bind','127.0.0.1','--directory',root])
 let browser
 try {
+  server.stderr.pipe(process.stderr)
   await once(server.stdout,'data')
   browser = await chromium.launch({ args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'] })
   const page = await browser.newPage()
@@ -85,6 +85,11 @@ try {
     }
   }
   assert.deepEqual(errors,[])
+  await browser.close()
+  browser = null
+  const atlasCheck = spawn(process.execPath, ['atlas/scripts/check-russian-ui.mjs',site], {stdio:'inherit'})
+  const [exitCode] = await once(atlasCheck,'exit')
+  assert.equal(exitCode,0,'Russian Atlas UI checks')
 } finally {
   server.kill()
   await browser?.close()
