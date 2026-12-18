@@ -106,3 +106,51 @@ figure { margin:24px 0; font-size:14px }
 .plot span:not(:last-child)::after { content:""; position:absolute; bottom:0; left:0; width:100%; height:2px; background:var(--gold); transform-origin:left bottom; transform:skewY(atan2(calc(-1 * var(--rise)),100cqw)) }
 .plot span { container-type:inline-size }
 .plot span:last-child { width:16px }
+
+/* Academic dashboard and responsive answer controls */
+[hidden] { display: none !important }
+.intro, .skill-description { color: var(--ink-2) }
+.dashboard { align-items: start }
+.skill-card { padding: clamp(16px, 2.4vw, 28px) }
+.progress-line { display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+.progress-line progress { width: 100%; height: 8px; accent-color: var(--terra-ink) }
+.progress-line small { white-space: nowrap }
+.lesson-group { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; padding: 12px 0; background: transparent }
+.lesson-group summary { font-weight: 600; padding: 3px 0 }
+.lesson-list, .resource-list { margin: 8px 0 0; padding: 0; list-style: none }
+.lesson-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-strong) }
+.lesson-list li:last-child { border: 0 }
+.lesson-link { min-width: 0; color: var(--ink); text-decoration-color: var(--line-strong) }
+.lesson-link:hover { color: var(--terra-ink); text-decoration-color: currentColor }
+.lesson-status { flex-shrink: 0; max-width: 45%; text-align: right; font-size: .85rem; color: var(--ink-2) }
+.resources { margin-top: 24px }
+.resource-list li { padding: 12px 0 }
+.resource-list p { margin: 4px 0 0; color: var(--ink-2); font-size: .95rem }
+.reading-material h2, form section > h2 { font-size: 1.35rem }
+.reading-material > details { border: 0; padding: 12px 0 0 }
+.reading-material > h2 { margin-bottom: 16px }
+.question { min-width: 0; margin: 0 0 18px }
+.question label { margin: 0 }
+fieldset.question { min-inline-size: 0; padding: 12px; border: 1px solid var(--line-strong); border-radius: 12px }
+fieldset.question legend { max-width: 100%; padding: 0 4px }
+.choices { display: grid; gap: 6px }
+.choices label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px; border-radius: 8px; cursor: pointer }
+.choices label:hover, .choices label:has(:checked) { background: var(--paper-2) }
+.choices input { flex: 0 0 1.15em; height: 1.15em; margin: 0 }
+.feedback { font-size: .92rem; margin-top: 8px; line-height: 1.45 }
+.question[data-correct="true"] .feedback { color: light-dark(#4b6b45,#a6c89a) }
+.review-filter { cursor: pointer }
+.table-scroll { width: 100%; overflow-x: auto }
+.table-scroll table { min-width: 430px; font-size: .9rem }
+.process { display: grid; gap: 8px; padding-inline-start: 1.5rem }
+.process li { border-radius: 8px; padding: 8px 10px; background: var(--paper-2) }
+.chart-group { margin-block: 18px }
+.chart-value { display: grid; grid-template-columns: 3.25rem minmax(0,1fr) 2rem; align-items: center; gap: 8px; margin-block: 8px }
+.bar-track { height: 18px; border-radius: 4px; background: var(--paper-2) }
+.chart-value .bar { margin: 0; border-radius: 4px }
+.chart-value .secondary { background: light-dark(#5f88a8,#8ab6d5) }
+@media (max-width: 31em) {
+  .lesson-status { max-width: 40%; font-size: .8rem }
+  .table-scroll { border-radius: 8px }
+  button { min-height: 44px }
+}

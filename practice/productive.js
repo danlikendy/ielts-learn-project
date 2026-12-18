@@ -99,6 +99,7 @@ export function productive(main,lesson,state,save) {
     ${spoken ? '<button id="record">Записать ответ</button><audio controls></audio><a hidden id="download">Скачать запись</a>' : ''}
     <output id="status" aria-live="polite"></output></section></div>
     <details><summary>Самопроверка по четырём критериям</summary><p>${lesson.hint}</p>
+    ${lesson.plan ? `<h3>План ответа (English)</h3><p lang="en">${lesson.plan}</p>` : ''}
     ${criteria.map(c=>'<label><input type="checkbox">'+c+'</label>').join('')}
     <output id="review"></output></details>`)
   if (lesson.preparation) {
@@ -126,13 +127,13 @@ export function productive(main,lesson,state,save) {
     if (!spoken) document.querySelector('#status').textContent = count + ' слов · минимум ' + lesson.minimum
     const checked = boxes.filter(box=>box.checked).length
     document.querySelector('#review').textContent = 'Отмечено критериев: ' + checked + ' из 4'
-    return checked
+    return checked === 4 && (spoken || count >= lesson.minimum)
   }
   update()
   main.oninput = () => {
     state.answers = [area.value]
     state.checks = boxes.map(box=>box.checked)
-    state.result = update() === 4 ? 'Самопроверка пройдена' : 'В работе'
+    state.result = update() ? 'Самопроверка пройдена' : 'В работе'
     save()
   }
 }

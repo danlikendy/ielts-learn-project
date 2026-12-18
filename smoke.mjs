@@ -18,6 +18,13 @@ try {
   await once(server.stdout,'data')
   browser = await chromium.launch({ args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'] })
   const page = await browser.newPage()
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('word-atlas:settings')) {
+      localStorage.setItem('word-atlas:settings',JSON.stringify({
+        onboarded:true, splash:false, autoplay:false, dailyNew:10, theme:'dark', ambience:'off'
+      }))
+    }
+  })
   const errors = []
   page.on('pageerror',err=>errors.push(err.message))
   await page.goto(site)
@@ -56,11 +63,24 @@ try {
     await select.selectOption({index:1})
     await page.reload()
     assert.ok(await select.inputValue())
+    const multiple = page.locator('fieldset.question input[type=checkbox]')
+    await multiple.first().check()
+    await page.reload()
+    assert.ok(await multiple.first().isChecked())
+    await multiple.first().uncheck()
+    await page.locator('form button').click()
+    const score = await page.innerText('#score')
+    await page.reload()
+    assert.equal(await page.innerText('#score'),score)
+    await page.locator('#review-errors').check()
+    assert.equal(await page.locator('.question[data-correct=true]:not([hidden])').count(),0)
+    await page.locator('#review-errors').uncheck()
+    await page.evaluate(()=>window.scrollTo(0,0))
     for (const zoom of [1,1.25,1.5]) {
       await page.setViewportSize({width:Math.max(320,Math.round(width/zoom)),height:Math.round(812/zoom)})
       const ok = await page.evaluate(()=>{
         const rect = selector=>document.querySelector(selector).getBoundingClientRect()
-        const text = rect('.passage article')
+        const text = rect('.passage .reading-material')
         const form = rect('form section')
         const stacked = Math.abs(form.left-text.left) < 2
         return document.documentElement.scrollWidth <= innerWidth+1 &&
@@ -72,9 +92,10 @@ try {
   }
   for (const width of [375,1280]) {
     await page.setViewportSize({width,height:812})
-    await page.goto(site+'practice/?profile=sample')
-    const links = await page.locator('section a').evaluateAll(nodes=>nodes.map(node=>node.href))
-    assert.ok(links.length >= 23)
+    const theme = width === 375 ? 'light' : 'dark'
+    await page.goto(site+'practice/?profile=sample&theme='+theme)
+    const links = await page.locator('.lesson-link').evaluateAll(nodes=>nodes.map(node=>node.href))
+    assert.ok(links.length === 49)
     for (const link of links) {
       await page.goto(link)
       await page.waitForSelector('time')
