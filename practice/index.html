@@ -3,7 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IELTS Academic · Word Atlas</title>
+<script>
+  const theme = new URLSearchParams(location.search).get('theme')
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+</script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="select.css">
 <header><a href="../#/">‹ Атлас слов</a><a href="./" id="home">IELTS Academic</a></header>
 <main></main>
 <footer><a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test">Официальные задания IELTS ↗</a>

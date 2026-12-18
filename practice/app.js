@@ -52,7 +52,7 @@ function dashboard() {
     skills.map((name,i) => {
       const links = (courses[name] || []).map((item,j) => {
         const progress = load(name,j)
-        return `<p><a href="${location.pathname}?profile=${encodeURIComponent(profile)}&exercise=${name}/${j}">${item.title}</a> · ${progress.result || (progress.answers ? 'В работе' : item.minutes + ' мин')}</p>`
+        return `<p><a href="${location.pathname}?profile=${encodeURIComponent(profile)}&theme=${document.documentElement.dataset.theme || "system"}&exercise=${name}/${j}">${item.title}</a> · ${progress.result || (progress.answers ? 'В работе' : item.minutes + ' мин')}</p>`
       })
       return `<section><h2>${name}</h2><p>${descriptions[i]}</p>${links.join('')}</section>`
     }).join('') + '</div>'
