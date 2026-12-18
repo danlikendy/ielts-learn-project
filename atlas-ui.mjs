@@ -14,6 +14,7 @@ export function integrateAtlas(source) {
     </div>
   )}`
   source = replaceOnce(source, main, main + link)
+  source = replaceOnce(source, 'className="btn btn-ghost profile-select"', 'className="btn profile-select"')
   source = replaceOnce(source, '<kbd>⌘K</kbd>', `<kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"}</kbd><kbd>K</kbd>`)
   source = replaceOnce(source, 'aria-label="Найти слово"', 'aria-label="Найти слово" aria-keyshortcuts="Control+k Meta+k"')
   return replaceOnce(source,

@@ -1,5 +1,8 @@
 name: Academic build
 on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: academic-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

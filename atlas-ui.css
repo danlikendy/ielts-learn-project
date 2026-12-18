@@ -45,6 +45,13 @@
     background-color: var(--card);
     color: var(--ink);
   }
+  .profile-switch .profile-select:hover {
+    background-color: var(--card-2);
+    border-color: var(--ink-4);
+  }
+  .profile-switch .profile-select:active {
+    transform: none;
+  }
 }
 @media (min-width: 1000px) and (max-width: 1280px) {
   .topbar { gap: 8px }
@@ -56,4 +63,8 @@
   :root { --gutter: 12px }
   .streak-body { gap: 12px; flex-wrap: wrap }
   .streak-body .week { min-width: 140px }
+}
+
+@media (max-width: 599px) {
+  .profile-switch { min-width: 44px; min-height: 44px }
 }

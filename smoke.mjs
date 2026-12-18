@@ -25,7 +25,16 @@ try {
   assert.equal(await page.getAttribute('.topbar a[target="_blank"]','href'),
     'https://github.com/danlikendy/ielts-learn-project')
   assert.equal(await page.locator('.search-pill kbd').count(),2)
-  for (const width of [320,375,430,768,1000,1200,1440]) {
+  // The old ghost-button hover shorthand removed the chevron's background image.
+  await page.setViewportSize({width:1440,height:900})
+  const profile = page.locator('.profile-select')
+  const arrow = await profile.evaluate(el=>getComputedStyle(el).backgroundImage)
+  assert.notEqual(arrow,'none')
+  await profile.hover()
+  assert.equal(await profile.evaluate(el=>getComputedStyle(el).backgroundImage),arrow)
+  await profile.focus()
+  assert.equal(await profile.evaluate(el=>getComputedStyle(el).backgroundImage),arrow)
+  for (const width of [320,360,375,390,430,600,768,999,1000,1199,1200,1280,1440,1920]) {
     await page.setViewportSize({width,height:812})
     const layout = await page.evaluate(()=>{
       const rect = selector => document.querySelector(selector).getBoundingClientRect()
