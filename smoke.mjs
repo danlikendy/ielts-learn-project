@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { checkCrossBrowser } from './cross-browser.mjs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
@@ -6,7 +7,7 @@ import { once } from 'node:events'
 import { tmpdir } from 'node:os'
 import { mkdtemp, symlink } from 'node:fs/promises'
 
-const { chromium } = createRequire(resolve('atlas/package.json'))('playwright')
+const { chromium, firefox, webkit } = createRequire(resolve('atlas/package.json'))('playwright')
 const root = await mkdtemp(resolve(tmpdir(),'academic-'))
 const base = '/ielts-learn-project/'
 await symlink(resolve('dist'),resolve(root,base.slice(1)),'dir')
@@ -142,6 +143,7 @@ try {
   const atlasCheck = spawn(process.execPath, ['atlas/scripts/check-russian-ui.mjs',site], {stdio:'inherit'})
   const [exitCode] = await once(atlasCheck,'exit')
   assert.equal(exitCode,0,'Russian Atlas UI checks')
+  await checkCrossBrowser([firefox,webkit],site)
 } finally {
   server.kill()
   await browser?.close()

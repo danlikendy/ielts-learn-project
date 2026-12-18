@@ -56,7 +56,7 @@ Listening использует английские голоса браузер�
 - `practice/content/catalog.js` регистрирует комплекты и сохраняет прежние URL и ключи прогресса. Добавляйте новые наборы в конец коллекций.
 - `practice/content/` содержит новые материалы и ссылки на источники. `receptive-ui.js`, `grading.js` и `audio.js` отвечают за отображение, проверку и озвучку.
 - GitHub Actions проверяет и публикует ветку `main` на GitHub Pages.
-- `node --test questions.test.js` проверяет структуру заданий и ключи. Для проверки собранного интерфейса установите Chromium командой `atlas/node_modules/.bin/playwright install chromium` и запустите `node smoke.mjs`.
+- `node --test questions.test.js` проверяет структуру заданий и ключи. Для проверки собранного интерфейса установите Chromium командой `atlas/node_modules/.bin/playwright install chromium firefox webkit` и запустите `node smoke.mjs`.
 
 ## Авторство
 

@@ -23,7 +23,7 @@ jobs:
           ATLAS_BASE: /ielts-learn-project/
       - run: test -f dist/practice/index.html
       - run: grep -rl 'practice/?profile=' dist/assets
-      - run: atlas/node_modules/.bin/playwright install --with-deps chromium
+      - run: atlas/node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - run: node smoke.mjs
       - name: Package verified site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
