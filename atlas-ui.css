@@ -37,6 +37,8 @@
 @media (min-width: 600px) {
   .profile-switch .profile-select {
     display: block;
+    padding-block: 6px;
+    line-height: 24px;
     max-width: 8rem;
     padding-inline: 12px 32px;
     border: 1px solid var(--line-strong);
