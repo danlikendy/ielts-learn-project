@@ -3,9 +3,16 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
+import { symlink } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { mkdtemp } from 'node:fs/promises'
 
 const { chromium } = createRequire(resolve('atlas/package.json'))('playwright')
-const server = spawn('python3',['-u','-m','http.server','5188','--bind','127.0.0.1','--directory','dist'])
+const root = await mkdtemp(resolve(tmpdir(),'academic-'))
+const base = '/ielts-learn-project/'
+await symlink(resolve('dist'),resolve(root,base.slice(1)),'dir')
+const site = 'http://127.0.0.1:5188' + base
+const server = spawn('python3',['-u','-m','http.server','5188','--bind','127.0.0.1','--directory',root])
 let browser
 try {
   await once(server.stdout,'data')
@@ -13,11 +20,52 @@ try {
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror',err=>errors.push(err.message))
+  await page.goto(site)
+  await page.waitForSelector('.streak-panel .ring-body small')
+  assert.equal(await page.getAttribute('.topbar a[target="_blank"]','href'),
+    'https://github.com/danlikendy/ielts-learn-project')
+  assert.equal(await page.locator('.search-pill kbd').count(),2)
+  for (const width of [320,375,430,768,1000,1200,1440]) {
+    await page.setViewportSize({width,height:812})
+    const layout = await page.evaluate(()=>{
+      const rect = selector => document.querySelector(selector).getBoundingClientRect()
+      const entry = rect('.academic-entry a')
+      const ring = rect('.streak-panel .ring')
+      const caption = rect('.streak-panel .ring-body small')
+      return {
+        entryAligned: Math.abs(entry.left - parseFloat(getComputedStyle(document.querySelector('.topbar')).paddingLeft)) < 2,
+        insideRing: caption.left > ring.left + 8 && caption.right < ring.right - 8 && caption.bottom < ring.bottom - 8,
+        fits: document.querySelector('.topbar').scrollWidth <= innerWidth
+      }
+    })
+    for (const [name,ok] of Object.entries(layout)) assert.ok(ok,name+' at '+width)
+  }
+  for (const width of [320,375,768,1024,1440]) {
+    await page.setViewportSize({width,height:812})
+    await page.goto(site+'practice/?profile=layout&theme=dark&exercise=Reading/0')
+    const select = page.locator('select').first()
+    await select.selectOption({index:1})
+    await page.reload()
+    assert.ok(await select.inputValue())
+    for (const zoom of [1,1.25,1.5]) {
+      await page.setViewportSize({width:Math.max(320,Math.round(width/zoom)),height:Math.round(812/zoom)})
+      const ok = await page.evaluate(()=>{
+        const rect = selector=>document.querySelector(selector).getBoundingClientRect()
+        const text = rect('.passage article')
+        const form = rect('form section')
+        const stacked = Math.abs(form.left-text.left) < 2
+        return document.documentElement.scrollWidth <= innerWidth+1 &&
+          text.top >= rect('nav').bottom + 16 &&
+          (stacked ? form.top > text.bottom : Math.abs(form.top-text.top) < 2)
+      })
+      assert.ok(ok,'Reading layout '+width+' at '+zoom)
+    }
+  }
   for (const width of [375,1280]) {
     await page.setViewportSize({width,height:812})
-    await page.goto('http://127.0.0.1:5188/practice/?profile=sample')
+    await page.goto(site+'practice/?profile=sample')
     const links = await page.locator('section a').evaluateAll(nodes=>nodes.map(node=>node.href))
-    assert.ok(links.length >= 17)
+    assert.ok(links.length >= 23)
     for (const link of links) {
       await page.goto(link)
       await page.waitForSelector('time')

@@ -51,5 +51,7 @@
 }
 @media (max-width: 420px) {
   .topbar-logo .logo-text { display: none }
-  .topbar { padding-inline: 12px }
+  :root { --gutter: 12px }
+  .streak-body { gap: 12px; flex-wrap: wrap }
+  .streak-body .week { min-width: 140px }
 }
