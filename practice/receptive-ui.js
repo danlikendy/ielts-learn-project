@@ -5,7 +5,9 @@ import { isCorrect } from './grading.js'
 function material(part, audio, number) {
   return `<section class="reading-material">
     ${number ? '<h2>'+number+'. '+html(part.title)+'</h2>' : ''}
-    ${part.diagram ? '<pre>'+html(part.diagram)+'</pre>' : ''}
+    ${part.map ? '<figure class="map-plan"><figcaption lang="en">North ↑</figcaption><table aria-label="Building plan" lang="en">'+
+      part.map.map(row=>'<tr>'+row.map(cell=>'<td>'+html(cell)+'</td>').join('')+'</tr>').join('')+
+      '</table><small lang="en">South</small></figure>' : ''}
     ${audio ? '<details><summary>Текст записи</summary>' : ''}
     <article lang="en">${html(part.text)}</article>${audio ? '</details>' : ''}
   </section>`

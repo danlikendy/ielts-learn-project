@@ -36,7 +36,7 @@ Thanks for your help. See you on Sunday.`,
   {
     title: 'Part 2 · A visit to the science centre',
     minutes: 7,
-    diagram: 'NORTH\n[A]   [B]   [C]\n[D]   Hall  [E]\n[F]  Entrance  [G]\nSOUTH',
+    map: [['A','B','C'],['D','Hall','E'],['F','Entrance','G']],
     text: `Welcome to the Hawthorn Science Centre. Before we begin, please take a moment to look at the plan on your worksheet. We are standing at the entrance on the southern side of the building. To the left of the entrance, or to the west on your plan, there is a cloakroom. Please leave large bags there before going into any of the laboratories.
 
 The central hall is directly north of the entrance. On its eastern side you will find the workshop for school groups. The room directly north of the hall contains our exhibition about the history of electricity. It is possible to operate some of the exhibits, although a member of staff must be present. The lecture theatre occupies the north-west corner of the centre.

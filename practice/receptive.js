@@ -59,7 +59,7 @@ Thanks. Please bring an apron. We provide the clay.`,
   {
     title:'Part 2 · Museum tour', minutes:4,
     text:`Welcome to the maritime museum. Stand at the south entrance facing north. Immediately on your left is the shop. Opposite the shop is the cafe. Walk straight ahead to the central hall. The room directly north of it houses the boats. The east wing is closed today because of repairs. Our guided tour begins in the central hall at eleven.`,
-    diagram:'Север ↑\n[A]   [B]   [C]\nЗапад   Hall   Восток\n[D]   Вход   [E]',
+    map: [['A','B','C'],['West','Hall','East'],['D','Entrance','E']],
     questions:[
       ['Map · Boats',['B'],'К северу от центрального зала.',['A','B','C','D','E']],
       ['Plan · Cafe',['E'],'Справа от входа, напротив магазина.',['A','B','C','D','E']],

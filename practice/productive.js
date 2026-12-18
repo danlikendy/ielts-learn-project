@@ -138,6 +138,19 @@ export function productive(main,lesson,state,save) {
   }
 }
 
+// The labels and coordinates are derived from the same data.
+const rail = [20,45,35,70,80]
+const railPoints = rail.map((value,i)=>[44+i*87,220-value*2])
+const lineChart = `<figure><figcaption>Annual rail journeys (millions)</figcaption>
+  <svg class="line-chart" viewBox="0 0 420 260" role="img" aria-label="Rail journeys in millions: 2020, 20; 2021, 45; 2022, 35; 2023, 70; 2024, 80">
+    ${[0,20,40,60,80,100].map(value=>{
+      const y = 220-value*2
+      return `<line class="chart-grid" x1="44" y1="${y}" x2="392" y2="${y}"/><text x="34" y="${y+4}" text-anchor="end">${value}</text>`
+    }).join('')}
+    <polyline class="series" points="${railPoints.map(point=>point.join(',')).join(' ')}"/>
+    ${railPoints.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5"/><text x="${x}" y="${y-12}" text-anchor="middle">${rail[i]}</text><text x="${x}" y="242" text-anchor="middle">${2020+i}</text>`).join('')}
+  </svg></figure>`
+
 const electricity = [ ['Coal',35], ['Gas',25], ['Wind',22], ['Solar',18] ]
 const shares = electricity.map(([label,value]) =>
   `<div>${label} · ${value}%<div class="bar" style="width:${value*2}%"></div></div>`
@@ -156,9 +169,6 @@ writing.push(
     'В 2025 году доля аренды превысила половину бюджета. Не делайте выводов об абсолютных суммах.'),
   report('Rail travel',
     'The line graph shows annual rail journeys in millions in a metropolitan area.',
-    `<figure><div class="plot">${[20,45,35,70,80].map((value,i,data)=>{
-      const rise = (data[i+1] || value)-value
-      return `<span style="left:${i*25}%;bottom:${value}%;--rise:${rise*2}px">${value}</span>`
-    }).join('')}</div><div class="row"><small>2020</small><small>2021</small><small>2022</small><small>2023</small><small>2024</small></div></figure>`,
+    lineChart,
     'Число поездок выросло в четыре раза, хотя в 2022 году наблюдался временный спад. Найдите период самого быстрого роста.')
 )

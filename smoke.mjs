@@ -114,6 +114,28 @@ try {
       }
     }
   }
+  const mobile = await browser.newContext({
+    viewport:{width:390,height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:3, colorScheme:'dark'
+  })
+  const touch = await mobile.newPage()
+  touch.on('pageerror',err=>errors.push(err.message))
+  await touch.goto(site+'practice/?profile=touch&theme=light&exercise=Reading/0')
+  assert.equal(await touch.locator('html').getAttribute('data-theme'),'light')
+  const choice = touch.locator('fieldset.question label').first()
+  await choice.tap()
+  assert.ok(await choice.locator('input').isChecked())
+  await touch.reload()
+  assert.ok(await choice.locator('input').isChecked())
+  await touch.setViewportSize({width:844,height:390})
+  assert.ok(await touch.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1))
+  await touch.goto(site+'practice/?profile=touch&theme=system&exercise=Listening/6')
+  assert.equal(await touch.locator('html').getAttribute('data-theme'),'dark')
+  assert.equal(await touch.locator('.map-plan td').count(),9)
+  await touch.setViewportSize({width:390,height:844})
+  await touch.goto(site+'practice/?profile=touch&exercise=Writing/10')
+  assert.equal(await touch.locator('.line-chart circle').count(),5)
+  assert.ok(await touch.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1))
+  await mobile.close()
   assert.deepEqual(errors,[])
   await browser.close()
   browser = null

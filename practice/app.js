@@ -1,7 +1,7 @@
 import { productive } from './productive.js'
 import { receptive } from './receptive-ui.js'
 import { courses } from './content/catalog.js'
-import { resources, research } from './content/resources.js'
+import { resources, research, guides } from './content/resources.js'
 import { escapeHtml as html } from './html.js'
 
 const main = document.querySelector('main')
@@ -77,7 +77,10 @@ function dashboard() {
       }
       return `<section class="skill-card"><h2>${name}</h2><p class="skill-description">${descriptions[i]}</p>
       <div class="progress-line"><progress value="${attempted}" max="${items.length}" aria-label="Проверенные попытки"></progress><small>${attempted} / ${items.length}</small></div>
-      ${groups.join('')}</section>`
+      ${groups.join('')}
+      <details class="lesson-group study-guide"><summary>Формат и стратегия</summary>
+      ${guides[name].steps.map(step=>'<p>'+html(step)+'</p>').join('')}
+      <a href="${html(guides[name].href)}" target="_blank" rel="noopener noreferrer">Официальный формат IELTS</a></details></section>`
     }).join('') + '</div><section class="resources"><h2>Официальные материалы</h2>'+resourceList(resources)+
     '<details class="lesson-group"><summary>Исследования и источники новых текстов</summary><p>Учебные сценарии и вымышленные примеры созданы для проекта. Научный контекст взят из следующих работ.</p>'+resourceList(research)+'</details></section>'
 }
