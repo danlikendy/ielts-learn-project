@@ -58,7 +58,7 @@ test('Existing progress keys and exercise counts', () => {
   assert.equal(courses.Listening[2].title,listening[2].title)
   assert.equal(courses.Writing[10].title,writing[10].title)
   assert.equal(courses.Speaking[2].title,speaking[2].title)
-  assert.deepEqual(Object.values(courses).map(items=>items.length),[8,10,19,12])
+  assert.deepEqual(Object.values(courses).map(items=>items.length),[8,10,31,30])
 })
 test('Multiple answers support order independence and reject extra choices', () => {
   const question = ['Select two',['A','B'],'reason',['A','B','C'],true]
@@ -72,4 +72,20 @@ test('Listening speakers are consistent when a turn contains several sentences',
   const segments = prepareSpeech({title:'Part 1 · Dialogue',text:'Good morning. How can I help?\nI need a ticket. To London, please.'})
   assert.deepEqual(segments.map(part=>part.speaker),[0,0,1,1])
   assert.deepEqual(prepareSpeech({title:'Part 4 · Lecture',text:'A sentence.\nAnother sentence.'}).map(part=>part.speaker),[0,0])
+})
+
+import { handbook } from './practice/content/handbook.js'
+test('Guide and six linked themes',()=>{
+  assert.equal(handbook.match(/<summary>/g).length,6)
+  for(let i=0;i<6;i++){
+    const [report,essay]=courses.Writing.slice(19+i*2)
+    assert.equal(report.visual.match(/<td>/g).length,9)
+    assert.equal(essay.minimum,250)
+    const parts=courses.Speaking.slice(12+i*3,15+i*3)
+    assert.equal(parts[1].preparation,60)
+    for(const item of [report,essay,...parts]) {
+      assert.ok(item.prompt && item.hint)
+      assert.equal(item.title.split(' · ')[1],report.title.split(' · ')[1])
+    }
+  }
 })

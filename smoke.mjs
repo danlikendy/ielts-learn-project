@@ -96,7 +96,7 @@ try {
     const theme = width === 375 ? 'light' : 'dark'
     await page.goto(site+'practice/?profile=sample&theme='+theme)
     const links = await page.locator('.lesson-link').evaluateAll(nodes=>nodes.map(node=>node.href))
-    assert.ok(links.length === 49)
+    assert.ok(links.length === 79)
     for (const link of links) {
       await page.goto(link)
       await page.waitForSelector('time')

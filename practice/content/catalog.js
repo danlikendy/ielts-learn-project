@@ -1,3 +1,4 @@
+import { reports, interviews } from './themes.js'
 import { reading, listening } from '../receptive.js'
 import { writing, speaking } from '../productive.js'
 import { reading2 } from './reading-2.js'
@@ -21,6 +22,6 @@ function receptiveSet(skill, parts, set) {
 export const courses = {
   Reading: [...receptiveSet('Reading',reading,1), ...receptiveSet('Reading',reading2,2)],
   Listening: [...receptiveSet('Listening',listening,1), ...receptiveSet('Listening',listening2,2)],
-  Writing: [...writing, ...writing2],
-  Speaking: [...speaking, ...speaking2]
+  Writing: [...writing, ...writing2, ...reports],
+  Speaking: [...speaking, ...speaking2, ...interviews]
 }
