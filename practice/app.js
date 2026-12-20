@@ -59,8 +59,10 @@ function resourceList(items) {
   ).join('')+'</ul>'
 }
 
+import { handbook } from './content/handbook.js'
+
 function dashboard() {
-  main.innerHTML = '<h1>IELTS Academic</h1><p class="intro">Выберите тренировку по отдельному навыку или выполните полный комплект вопросов.</p><div class="grid dashboard">' +
+  main.innerHTML = '<h1>IELTS Academic</h1><p class="intro">Выберите тренировку по отдельному навыку или выполните полный комплект вопросов.</p><section id="guide" class="skill-card"><h2>Как подготовиться к IELTS Academic</h2><p>Около 2 часов 45 минут. Для поступления проверьте требования программы к общему баллу и каждому навыку.</p>'+handbook+' </section><div class="grid dashboard">' +
     skills.map((name,i) => {
       const items = courses[name]
       const attempted = items.filter((_,j)=>{

@@ -7,6 +7,9 @@ export const resources = [
 ]
 
 export const research = [
+  {title:'shah0150 · Awesome IELTS',description:'Подборка упражнений. Автор сдавал General Training. Для Academic выбирайте соответствующий раздел Reading и Writing.',href:'https://github.com/shah0150/awesome-IELTS'},
+  {title:'ucatal · Awesome IELTS',description:'Каталог подкастов, каналов и ресурсов для словарной практики.',href:'https://github.com/ucatal/awesome-ielts'},
+  {title:'IELTS Atlas / EVO',description:'Отдельная платформа для личной практики Reading и разбора попыток. Условия использования указаны в репозитории.',href:'https://github.com/sallowayma-git/IELTS-practice'},
   {title:'NOAA Fisheries · Oyster reefs', description:'Научный контекст Reading «Rebuilding a living shoreline».', href:'https://www.fisheries.noaa.gov/feature-story/oyster-reefs-provide-habitat-and-filter-water-findings-show'},
   {title:'Dunlosky et al. (2013) · Effective learning techniques', description:'Исследования активного воспроизведения и распределённой практики. Контекст Reading «The advantage of forgetting».', href:'https://doi.org/10.1177/1529100612453266'},
   {title:'Johnston et al. (2021) · Community science data', description:'Проблемы смещения наблюдений в eBird. Контекст Reading «What a missing bird can tell us».', href:'https://doi.org/10.1111/ddi.13271'},
